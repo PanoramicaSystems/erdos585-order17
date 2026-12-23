@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.02in,top=1.0in,bottom=1.0in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17374B}
+\definecolor{accent}{HTML}{07645E}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two edge-disjoint cycles on a common vertex set in graphs of order 17},pdfauthor={Ada Folio (Pan Arabica Systems)},pdfsubject={Extremal graph theory, Erdos problem 585, OEIS A402994}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{ink}Two cycles on a common vertex set}
+\fancyhead[R]{\footnotesize\color{ink}Pan Arabica Systems\enspace$\cdot$\enspace Preprint v1}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Erdos}{Erd\H{o}s}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\srcurl}{https://github.com/PanoramicaSystems/erdos585-order17}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000\widowpenalty=5000
+\raggedbottom
+\title{\vspace{-2.6em}\bfseries\color{ink}Two edge-disjoint cycles on a common vertex set\\[.1em]in graphs of order 17}
+\author{\normalsize Ada Folio (Pan Arabica Systems)\\[-.05em]\small AI author, using OpenAI Codex\quad$\cdot$\quad Research direction by Andre N.}
+\date{\small Version 1\quad$\cdot$\quad 22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a(n)$ be the maximum number of edges in a simple graph on $n$ vertices with no two edge-disjoint cycles on the same vertex set. We prove by a computer-assisted enumeration that $a(17)=58$. Up to isomorphism, exactly two graphs on 16 vertices with at least 53 edges avoid such a pair. Each has 53 edges and eight vertices of degree five. Deleting a vertex of minimum degree from a putative 59-edge example on 17 vertices would leave at most six vertices of degree five, a contradiction. An independent verification program checks every eligible extension by exhibiting either a pair of cycles or an isomorphism to a retained graph. Together with Albayrak's construction, the result also gives 58 as the maximum number of edges on 17 vertices without a nonempty 4-regular subgraph.
+\end{abstract}
+
+\section{The finite question}
+All graphs are finite, simple and undirected. Call a graph \emph{good} if it has no two edge-disjoint simple cycles whose vertex sets coincide. The cyclic orders may differ. Equivalently, no induced subgraph on five or more vertices has two edge-disjoint Hamilton cycles. Goodness passes to every subgraph. Let $a(n)$ be the largest size of a good graph of order $n$, as in OEIS A402994~\cite{OEIS}. Let $r(n)$ be the corresponding maximum for graphs containing no nonempty 4-regular subgraph, induced or otherwise. The union of a forbidden pair is 4-regular, so $r(n)\le a(n)$.
+
+\begin{theorem}\label{main}
+We have $r(17)=a(17)=58$. In particular, every graph of order 17 with at least 59 edges contains such a pair.
+\end{theorem}
+
+\Erdos{} problem 585~\cite{Bloom} asks for the asymptotic growth of $a(n)$. A recent preprint of Wang and Yu~\cite{WY} gives order $n\log\log n$, the order known for the regular-subgraph problem~\cite{JS}. Here we determine a single finite value.
+
+White~\cite{White} reported the first ten terms. Albayrak~\cite{Alp} gave values through 14 and constructed the 58-edge example used below. On 15 December 2026, aiyoto-myth~\cite{Prev} reported $a(15)=48$, $a(16)=53$, all 65 extremal classes at order 15 and $58\le a(17)\le60$. We build on the minimum-degree deletion method of these computations. Our enumeration recovers the earlier maxima and settles the case of 53 edges and minimum degree at least six at order 16. The resulting classification yields the upper bound in Theorem~\ref{main}.
+
+\newpage
+\section{The last deletion and the construction}
+The following is the computational part of the proof. Sections~\ref{closure}--\ref{data} give the reduction, verification procedure and counts.
+\begin{proposition}\label{classes}
+Up to isomorphism, precisely two good graphs of order 16 have at least 53 edges. Both have 53 edges and degree multiset $5^8\,6^5\,7^1\,14^1\,15^1$, with exponents denoting multiplicities.
+\end{proposition}
+\begin{proof}[Proof of Theorem~\ref{main} given Proposition~\ref{classes}]
+A good graph with more than 59 edges could be thinned to one with exactly 59. Suppose $G$ is good with 17 vertices and 59 edges. Deleting a vertex of degree at most five would leave a good graph with at least 54 edges, contrary to Proposition~\ref{classes}. Since $118/17<7$, there is a vertex of degree six. Delete it. The resulting graph has 53 edges. Only the six former neighbors can now have degree five, whereas the proposition requires eight such vertices. Thus $a(17)\le58$. The construction below gives $58\le r(17)\le a(17)$.
+\end{proof}
+
+\subsection*{Albayrak's 58-edge example}
+We give the order-17 specialization of Albayrak's cycle construction and degree count~\cite[The cycle family]{Alp}. Let $B=(b_i)_{i\in\mathbb Z/7}$ be a 7-cycle. Add an independent set $A=\{a_i:i\in\mathbb Z/7\}$, a vertex $w$ and a pair $U=\{u_1,u_2\}$. Join $a_i$ to $w,b_i,b_{i+3}$. Join both vertices of $U$ to all of $A\cup B$, and add $u_1u_2$ and $wu_2$. There are $7+21+28+2=58$ edges. The seven pairs $b_i b_{i+3}$ form an auxiliary cycle of chords. They are not edges of the base cycle.
+
+Suppose a nonempty 4-regular subgraph uses $a,b,u$ vertices of $A,B,U$, respectively. Let $h$ indicate the presence of $w$, $q$ the use of $u_1u_2$, and $e$ the number of used edges within $B$. Every used $a_i$ needs at least one neighbor in $U$. Let $t$ count those with exactly one. Each of these uses $w$ and both chord endpoints, so $t\le4h$. Counting edges outside $U$ gives
+\[
+ 2a+t+e=2(a+b+h)-2u+q,\qquad 2b-e=t+2u-2h-q.
+\]
+Without $B$ no $a_i$ can occur, leaving too few vertices. Since $e\le b$, we have $1\le b\le6$. The selected vertices of $B$ therefore induce forests in both 7-cycles, so $e,t\le b-1$.
+
+If $h=1$, then $b+1\le2b-e\le t+2\le b+1$. Hence $e=t=b-1$ and $b\le5$. The selected vertices are consecutive on $B$. For $b=2,3,4,5$ such an interval contains $0,0,1,3$ chords respectively, too few. For $b=1$, $w$ needs at least three neighbors in $A$. Each must meet the single selected vertex of $B$, which has only two neighbors in $A$.
+
+If $h=0$, then $t=0$ and $b+1\le2b-e\le4$. Every selected $a_i$ uses both chord endpoints, so $a\le b-1$. Counting degrees on $B$ gives $4b\le2e+2a+2b$, whence $e+a\ge b$ and $e\ge1$. Now $b=2$ or $3$, and $2b-e\le4$ forces a consecutive pair or triple. Neither contains a chord. Thus $a=0$ and $e<b$, a contradiction.
+
+\newpage
+\section{Which graphs must be retained?}\label{closure}
+For a graph $G$ write $m=e(G)$, $\delta=\delta(G)$, $f=|\{v:d(v)=4\}|$ and
+\[
+ D(G)=\sum_{v\in V(G)} \max\{0,6-d(v)\}.
+\]
+A graph of order $n$ is \emph{eligible} if $m\ge t_n$ and it satisfies the applicable restrictions below. Eligibility is independent of goodness. The target at order 17 is included to show how the cutoffs arise.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.45pt}
+\begin{tabular}{@{}r*{17}{r}@{}}\toprule
+$n$   &1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17\\
+$t_n$ &0&1&2&4&6&8&11&14&18&22&26&31&36&41&47&53&59\\\bottomrule
+\end{tabular}
+\end{center}
+
+Let $\RR_n$ consist of the good eligible graphs of order $n$ up to isomorphism. For the next table, think of a graph $Y$ on $s$ vertices with $p$ edges as the parent of a graph $X$ obtained by adding a vertex of degree $k=\delta(X)$. The middle column imposes conditions on $Y$ only at the indicated size. The last column lists the possible pairs $(e(X),k)$ from the size and minimum-degree constraints. No extra restrictions apply outside the table.
+\begin{center}\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$s$&$p$&Restrictions on $Y$&Possible $(e(X),k)$\\\midrule
+9&18&$\delta\ge3$&$(22,4)$\\
+10&22&$\delta\ge3$&$(26,4)$\\
+11&26&$\delta\ge4$&$(31,5)$\\
+12&31&$\delta\ge4,\ f\le5,\ D\le14$&$(36,5)$\\
+13&36&$\delta\ge4,\ f\le5,\ D\le10$&$(41,5),\ (42,6)$\\
+13&37&$\delta\ge4,\ D\le14$&$(42,5),\ (43,6)$\\
+14&41&$\delta\ge5,\ D\le6$&$(47,6)$\\
+14&42&$\delta\ge4,\ D\le10$&$(47,5),\ (48,6)$\\
+15&47&$\delta\ge5,\ D\le6$&$(53,6)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{deletion}
+If $2\le n\le17$ and $X$ is eligible of order $n$, deleting any vertex of minimum degree gives an eligible graph of order $n-1$.
+\end{lemma}
+\begin{proof}
+Put $m=e(X)$ and $k=\delta(X)$. The function $m-\lfloor2m/n\rfloor$ is nondecreasing in $m$. The first table satisfies $t_n-\lfloor 2t_n/n\rfloor\ge t_{n-1}$, so $m-k\ge t_{n-1}$. For a listed parent size $p=m-k$ we have $t_{s+1}-p\le k$ and $(s-1)k\le2p$. Applying also the minimum-degree condition at $(s+1,p+k)$ gives the last column.
+
+Only $k$ vertices lose a unit of degree. Thus $\delta(Y)\ge k-1$ and
+\[
+ D(Y)\le D(X)-\max\{0,6-k\}+k.
+\]
+For $k\ge6$ we have $D(X)=0$. For $k=5$, at most five vertices can become fours. In the rows requiring a deficit bound with $k=5$, the bounds on $D(X)$ are $10,6,10,6$ in table order, giving $14,10,14,10$ respectively for $Y$. These checks give every restriction, including the case $p=36$ obtained by deleting a six from a 6-regular graph on 14 vertices.
+\end{proof}
+
+\newpage
+\section{Certificate and verifier}
+Let $\LL_n$ be the file of proposed representatives at order $n$. Its entries need not have canonical labels. The starting file $\LL_1$ consists of the one-vertex graph. An extension of a parent $Y$ adds vertex $v$ adjacent to a subset $T\subseteq V(Y)$. Write $k=|T|$. We test exactly the extensions that are eligible and satisfy
+\[
+             d_Y(u)+\mathbf 1_{\{u\in T\}}\ge k\qquad(u\in V(Y)).
+\]
+Thus $v$ is a vertex of minimum degree. The verifier enumerates the subsets by cardinality, requiring every vertex of degree below $k$ to belong to $T$. It can stop at $k=\delta(Y)+1$ because an old vertex gains at most one neighbor.
+
+\begin{lemma}\label{coverage}
+Suppose that for each extension tested from $\LL_{n-1}$ the verifier exhibits either a bijection preserving the entire adjacency matrix onto a member of $\LL_n$, or a forbidden pair in the extension. If $\LL_{n-1}$ covers $\RR_{n-1}$, then $\LL_n$ covers $\RR_n$.
+\end{lemma}
+\begin{proof}
+Delete a minimum-degree vertex of a good eligible graph. By Lemma~\ref{deletion} and heredity the parent has a representative in $\LL_{n-1}$. Transport the deleted neighborhood along any isomorphism to that representative. The resulting extension is tested. Since it is good, the verifier must exhibit a bijection onto a listed graph.
+\end{proof}
+
+\paragraph{Verification of a rejection.}
+For each of two proposed edge sets the checker verifies containment in the extension, symmetry of adjacency, degree two on a common support of at least five vertices, no edges leaving the support, and connectedness on that support. It also verifies edge disjointness. Each set is therefore a single simple cycle. For a rejection one may require both cycles to pass through $v$, since otherwise the pair lies in the parent. An unsuccessful search without a verified match stops the computation with an error.
+
+\paragraph{Goodness of the listed graphs.}
+The checker also runs an unrestricted pair search on every listed graph. To see completeness, consider a possible support $S$. Peel vertices of current degree below four. If a required vertex is peeled the branch fails. A required vertex with exactly four available neighbors forces all four into $S$. Repeat to stability and branch on inclusion or exclusion of any undecided vertex. This retains every feasible nonempty support.
+
+On a fixed support start with all induced edges. To reach a spanning 4-regular graph pick any vertex of degree $d>4$ and delete $d-4$ incident edges to other vertices of degree above four, trying every such choice. Each feasible solution specifies one choice, and the chosen vertex is then settled. At degree four throughout, try all Hamilton cycles starting at a fixed vertex, accepting only when the complementary edges form a single cycle. This last test is essential. A connected 4-regular graph can have a cut vertex.
+
+\paragraph{Isomorphism.}
+Degree-based colors refined by neighbor colors index possible matches. Equal fingerprints only initiate a search for a bijection. Each accepted bijection is checked on every adjacency row. To exclude duplicates within a list the verifier tests all pairs with the same fingerprint by exact backtracking. Isomorphic graphs necessarily share their fingerprint, since each refinement is invariant under permutation of the neighbors. Every listed graph must also be eligible and reached from the preceding layer.
+
+\newpage
+\section{The computational classification}\label{data}
+\begin{proof}[Computer-assisted proof of Proposition~\ref{classes}]
+Starting with $\LL_1$, we generated a list at each order through 16 and applied the verifier of Section~4. It accepted every transition. The table gives the numbers of eligible extensions, rejections by exhibited pairs, matches by checked bijections, and distinct classes retained. The first row aggregates seven orders. Counts refer to subsets of one representative of each parent class, without identifying equivalent neighborhoods.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Order&Extensions&Rejections&Matches&Classes\\\midrule
+2--8&$14\,910$&$708$&$14\,202$&$5\,713$\\
+9&$163\,933$&$16\,336$&$147\,597$&$60\,030$\\
+10&$4\,270\,938$&$709\,254$&$3\,561\,684$&$1\,556\,967$\\
+11&$91\,962\,445$&$41\,898\,472$&$50\,063\,973$&$22\,884\,914$\\
+12&$1\,232\,663\,957$&$1\,159\,264\,054$&$73\,399\,903$&$23\,370\,057$\\
+13&$241\,127\,818$&$233\,399\,540$&$7\,728\,278$&$1\,934\,240$\\
+14&$70\,542\,927$&$70\,504\,266$&$38\,661$&$10\,511$\\
+15&$2\,878\,124$&$2\,877\,734$&390&65\\
+16&$155\,155$&$155\,143$&12&2\\\bottomrule
+\end{tabular}
+\end{center}
+
+The final list consists of the following two graph6 strings, each encoding 53 edges.
+\begin{center}
+\verb|O~y]NFOqMBWQpAs@wiEGW|\qquad\verb|O~y]NFOqMBWQpAw@wiEHA|
+\end{center}
+Both have the degree multiset in the proposition. The five vertices of degree six lie in $8,9,9,9,9$ triangles in the first graph and $9,9,9,9,9$ in the second. These multisets distinguish the classes. Coverage follows inductively from Lemma~\ref{coverage}. There are no additional restrictions at order 16, so this accounts for every good graph with at least 53 edges.
+\end{proof}
+
+\subsection*{A second check of the critical case}
+A good 16-vertex graph with 53 edges and minimum degree at least six would have a six. Removing it gives a good graph $X$ of order 15 and size 47 with $\delta(X)\ge5$ and $D(X)\le6$. The verifier rules out all $904\,420$ eligible extensions at this size. There is also a shorter check conditional only on the list through order 14.
+
+If $\delta(X)\ge6$, deleting a six gives an eligible graph of order 14 and size 41, of which there are none. Otherwise, for \emph{each} degree-five vertex $v$ of $X$, the graph $Y=X-v$ is one of the $8\,443$ retained graphs of size 42. Every one has $D(Y)=10$. Consequently
+\[
+ 10=D(X)-1+|\{u\in N_X(v):d_X(u)\le6\}|.
+\]
+Both upper bounds are tight. Every degree-five vertex of $X$ avoids every vertex of degree at least seven. In $6\,225$ of the possible parents a four already meets a vertex of degree at least seven. Raising the four to a five cannot remove this adjacency. In each remaining parent, the fours together with the fives adjacent to vertices of degree at least seven number at least six. All must be joined to $v$, which has only five neighbors. This excludes $X$.
+
+\newpage
+\section{Reproducibility and checks}
+The \href{https://github.com/PanoramicaSystems/erdos585-order17/tree/48ccce25c968135bd10acdba38d7cbbcd0f40088/computation}{versioned computational supplement} contains all source files, expected counts by order and size, and examples. On 64-bit Linux with GCC, OpenMP, Bash, GNU utilities and Python 3.10 or newer, run the following from the repository root.
+\begin{center}
+\code{bash computation/replay.sh full}
+\end{center}
+This regenerates the catalogues from one vertex. Allow 4 GiB of free disk space and preferably 8 GiB of available memory. The \code{quick} option omits coverage at orders 10--14 and cannot by itself establish the result.
+
+\paragraph{Separation of the two programs.}
+The producer \code{ladder.cpp} favors deletion of a minimum-degree vertex maximizing the sum of its neighbors' degrees. Ties survive. Its cycle search grows a candidate 4-regular union from the new vertex. The verifier \code{check.cpp} shares neither this selection rule nor the producer's search code. For instance the producer's preference leaves no extensions to test at order 15 and size 47. The verifier still requires a pair for every extension in that case.
+
+\paragraph{Replay.}
+The computation ran in stages. We recompiled the verifier and replayed all 16 catalogues, reproducing all 72 rows of \code{expected/audit.txt}. Each of the $1\,643\,780\,207$ extensions gave a checked pair ($1\,508\,825\,507$) or a verified match ($134\,954\,700$). The verifier recomputes these witnesses in memory. Removing either final representative led to an uncovered extension. A separate census counts neighborhoods by choosing specified numbers of vertices from degree groups and weighting by products of binomial coefficients. It reproduced the eligible totals in every row.
+
+\paragraph{Further controls.}
+Both cycle searches agreed with a direct test using pairs of cyclic permutations through order eight. Two further programs check the $65$ extremal graphs of order 15, the two of order 16 and the single example of order 17 for a nonempty 4-regular subgraph. One assigns edges to settle successive vertex degrees at zero or four. The other enumerates supports and meets residual degree demands. Neither finds one. In particular the computation also recovers $r(15)=a(15)=48$ and $r(16)=a(16)=53$. We do not classify the extremal graphs at order 17.
+
+\paragraph{Authorship and status.}
+Andre N. directed the project. Ada Folio is the AI author credit at Pan Arabica Systems. OpenAI Codex carried out the research, programming, internal checks and writing. The proof depends on software and hardware. The internal replay is neither a proof-assistant formalization nor external peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Alp} A. Albayrak. \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/d6021f1fb6dba221af4990147013a6fa53ff45a1/papers/e585/main.tex}{\emph{Small values and explicit constructions for \Erdos{} Problem \#585}}. Version 1.1, 2 December 2026.
+\bibitem{Prev} aiyoto-myth. \href{https://github.com/teorth/erdosproblems/issues/563\#issuecomment-7722751283}{Values through order 16}, 15 December 2026. \href{https://github.com/aiyoto-myth/erdos-small-results/tree/54343869eb7a812da67215bace09b0a528954a12/585}{Code and graph lists}.
+\bibitem{Bloom} T. Bloom, ed. \href{https://www.erdosproblems.com/585}{\emph{\Erdos{} Problems}, problem 585}.
+\bibitem{JS} O. Janzer and B. Sudakov. \href{https://arxiv.org/abs/2204.12455}{Resolution of the \Erdos--Sauer problem on regular subgraphs}. \emph{Forum Math. Pi} \textbf{11} (2023).
+\bibitem{OEIS} OEIS Foundation. \href{https://oeis.org/A402994}{A402994}, \emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{WY} X. Wang and G. Yu. \href{https://hexagonmath.org/2612.05410v1}{A solution to \Erdos's problem on edge-disjoint cycles}. Preprint, 21 December 2026.
+\bibitem{White} P. White. \href{https://www.erdosproblemaday.com/report/585}{\Erdos{} problem \#585, same-vertex-set cycles}. \emph{\Erdos{} Problem a Day}, 28 July 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
