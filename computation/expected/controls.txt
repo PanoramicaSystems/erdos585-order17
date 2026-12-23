@@ -1,0 +1,10 @@
+order 1 graphs 1 pairs 0 through last 0
+order 2 graphs 2 pairs 0 through last 0
+order 3 graphs 8 pairs 0 through last 0
+order 4 graphs 64 pairs 0 through last 0
+order 5 graphs 1024 pairs 1 through last 1
+order 6 graphs 32768 pairs 232 through last 206
+order 7 graphs 2097152 pairs 63438 through last 52734
+PASS connected 4-regular graph without twins
+PASS malformed inputs and invalid cycles
+PASS 2500 relabelings and rooted checks

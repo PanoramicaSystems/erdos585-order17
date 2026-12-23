@@ -1,0 +1,10 @@
+14 vertices, 42 edges {'four-high': 6225, 'too-many': 2218}
+15 graphs 65 different signatures 65
+15 supports passing minimum degree 30604 supports admitting a 4-regular subgraph 0
+16 graphs 2 different signatures 2
+16 supports passing minimum degree 2482 supports admitting a 4-regular subgraph 0
+16 triangles through degree-six vertices [8, 9, 9, 9, 9]
+16 triangles through degree-six vertices [9, 9, 9, 9, 9]
+17 graphs 1 different signatures 1
+17 supports passing minimum degree 2994 supports admitting a 4-regular subgraph 0
+PASS listed graphs only. Completeness requires the coverage proof.
